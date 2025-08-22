@@ -3,19 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aryan jain | Premium Digital Solutions</title>
+    <title>Aryan Jain | Creative Portfolio</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* Base Styles */
         :root {
-            --primary: #4361ee;
-            --primary-light: #4895ef;
-            --secondary: #3f37c9;
-            --dark: #1a1a2e;
-            --light: #f8f9fa;
-            --success: #4cc9f0;
-            --text: #333;
-            --text-light: #6c757d;
+            --primary-color: #6c63ff;
+            --secondary-color: #ff6584;
+            --dark-color: #1a1a2e;
+            --light-color: #f8f9fa;
+            --text-color: #333;
+            --text-light: #777;
+            --transition: all 0.4s cubic-bezier(0.645, 0.045, 0.355, 1);
         }
 
         * {
@@ -24,59 +23,245 @@
             box-sizing: border-box;
         }
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            color: var(--text);
-            line-height: 1.6;
-            overflow-x: hidden;
-            background-color: #f5f7ff;
-        }
-
-        /* Smooth scroll behavior */
         html {
             scroll-behavior: smooth;
+            font-size: 62.5%;
         }
 
-        /* Header Styles */
-        header {
-            background-color: rgba(255, 255, 255, 0.95);
-            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
-            position: fixed;
-            width: 100%;
-            z-index: 1000;
-            transition: all 0.3s ease;
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            position: relative;
         }
 
-        header.scrolled {
-            background-color: rgba(255, 255, 255, 0.98);
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 5.6rem;
+        }
+
+        h2 {
+            font-size: 4.2rem;
+        }
+
+        h3 {
+            font-size: 3.2rem;
+        }
+
+        p {
+            font-size: 1.6rem;
+            line-height: 1.6;
+            color: var(--text-light);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        /* Layout */
+        section {
+            padding: 10rem 5%;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 2rem;
         }
 
-        nav {
+        .btn {
+            display: inline-block;
+            padding: 1.5rem 3rem;
+            font-size: 1.6rem;
+            font-weight: 600;
+            border-radius: 5rem;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #564fd3;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5rem;
+            height: 0.3rem;
+            background-color: var(--primary-color);
+        }
+
+        .section-divider {
+            width: 10rem;
+            height: 0.2rem;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            margin: 0 auto;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--dark-color);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .preloader-inner {
+            text-align: center;
+            width: 100%;
+            max-width: 40rem;
+        }
+
+        .loading-text {
+            font-size: 2.4rem;
+            color: white;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .loading-bar {
+            width: 100%;
+            height: 0.4rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 1rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loading-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: 1rem;
+        }
+
+        /* Cursor */
+        .cursor {
+            position: fixed;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            mix-blend-mode: difference;
+            z-index: 999;
+            transition: transform 0.2s ease;
+        }
+
+        .cursor-follower {
+            position: fixed;
+            width: 4rem;
+            height: 4rem;
+            border-radius: 50%;
+            border: 0.1rem solid var(--primary-color);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 998;
+            transition: transform 0.4s ease, width 0.3s ease, height 0.3s ease;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 5%;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 0;
         }
 
         .logo {
-            font-size: 24px;
+            font-size: 2.4rem;
             font-weight: 700;
-            color: var(--primary);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
+            color: var(--primary-color);
+            position: relative;
         }
 
-        .logo i {
-            margin-right: 10px;
-            color: var(--secondary);
+        .logo::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            overflow: hidden;
+            color: var(--secondary-color);
+            transition: width 0.5s ease;
+        }
+
+        .logo:hover::after {
+            width: 100%;
         }
 
         .nav-links {
@@ -84,836 +269,1212 @@
             list-style: none;
         }
 
-        .nav-links li {
-            margin-left: 30px;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text);
+        .nav-link {
+            font-size: 1.6rem;
             font-weight: 500;
-            transition: color 0.3s ease;
+            margin-left: 4rem;
             position: relative;
+            padding: 0.5rem 0;
         }
 
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .nav-links a::after {
+        .nav-link::after {
             content: '';
             position: absolute;
-            width: 0;
-            height: 2px;
-            background: var(--primary);
-            bottom: -5px;
+            bottom: 0;
             left: 0;
+            width: 0;
+            height: 0.2rem;
+            background-color: var(--primary-color);
             transition: width 0.3s ease;
         }
 
-        .nav-links a:hover::after {
+        .nav-link:hover::after {
             width: 100%;
         }
 
-        .cta-button {
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            padding: 10px 25px;
-            border-radius: 50px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
-        }
-
-        .cta-button:hover {
-            background-color: var(--secondary);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
-        }
-
-        .mobile-menu {
+        .menu-toggle {
             display: none;
-            font-size: 24px;
+            width: 3rem;
+            height: 2.5rem;
+            flex-direction: column;
+            justify-content: space-between;
             cursor: pointer;
+            z-index: 101;
+        }
+
+        .bar {
+            width: 100%;
+            height: 0.3rem;
+            background-color: var(--primary-color);
+            transition: var(--transition);
         }
 
         /* Hero Section */
         .hero {
-            padding: 180px 0 100px;
-            background: linear-gradient(135deg, #f5f7ff 0%, #e8ecff 100%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
             position: relative;
             overflow: hidden;
         }
 
         .hero-content {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+            max-width: 60rem;
+            z-index: 2;
         }
 
-        .hero-text {
-            flex: 1;
-            padding-right: 50px;
-            animation: fadeInUp 1s ease;
+        .hero-title {
+            margin-bottom: 2rem;
+            overflow: hidden;
         }
 
-        .hero-text h1 {
-            font-size: 48px;
-            font-weight: 700;
-            margin-bottom: 20px;
-            line-height: 1.2;
-            color: var(--dark);
+        .title-line {
+            display: block;
+            overflow: hidden;
         }
 
-        .hero-text p {
-            font-size: 18px;
-            color: var(--text-light);
-            margin-bottom: 30px;
-            max-width: 500px;
-        }
-
-        .hero-image {
-            flex: 1;
-            position: relative;
-            animation: fadeInRight 1s ease;
-        }
-
-        .hero-image img {
-            width: 100%;
-            max-width: 600px;
-            border-radius: 10px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            transform: perspective(1000px) rotateY(-10deg);
-            transition: transform 0.5s ease;
-        }
-
-        .hero-image:hover img {
-            transform: perspective(1000px) rotateY(0deg);
+        .hero-subtitle {
+            margin-bottom: 3rem;
+            font-size: 1.8rem;
         }
 
         .hero-buttons {
             display: flex;
-            gap: 15px;
+            gap: 2rem;
+            margin-bottom: 5rem;
         }
 
-        .secondary-button {
-            background-color: transparent;
-            color: var(--primary);
-            border: 2px solid var(--primary);
-            padding: 10px 25px;
-            border-radius: 50px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .secondary-button:hover {
-            background-color: var(--primary-light);
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        /* Features Section */
-        .features {
-            padding: 100px 0;
-            background-color: white;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .section-title h2 {
-            font-size: 36px;
-            color: var(--dark);
-            margin-bottom: 15px;
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-title h2::after {
-            content: '';
+        .hero-scroll {
             position: absolute;
-            width: 60px;
-            height: 3px;
-            background: var(--primary);
-            bottom: -10px;
+            bottom: 5rem;
             left: 50%;
             transform: translateX(-50%);
-        }
-
-        .section-title p {
-            color: var(--text-light);
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .feature-card {
-            background-color: white;
-            border-radius: 10px;
-            padding: 30px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-            text-align: center;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-
-        .feature-card.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        .feature-icon {
-            width: 70px;
-            height: 70px;
-            background: linear-gradient(135deg, var(--primary-light), var(--primary));
-            border-radius: 50%;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-            color: white;
-            font-size: 28px;
-        }
-
-        .feature-card h3 {
-            font-size: 22px;
-            margin-bottom: 15px;
-            color: var(--dark);
-        }
-
-        .feature-card p {
             color: var(--text-light);
+            font-size: 1.4rem;
         }
 
-        /* Testimonials */
-        .testimonials {
-            padding: 100px 0;
-            background: linear-gradient(135deg, #f5f7ff 0%, #e8ecff 100%);
-        }
-
-        .testimonial-slider {
-            max-width: 800px;
-            margin: 0 auto;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .testimonial-slide {
-            text-align: center;
-            padding: 40px;
-            display: none;
-            animation: fadeIn 0.5s ease;
-        }
-
-        .testimonial-slide.active {
-            display: block;
-        }
-
-        .testimonial-content {
-            background-color: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            margin-bottom: 30px;
+        .scroll-icon {
+            width: 2.5rem;
+            height: 4rem;
+            border: 0.2rem solid var(--text-light);
+            border-radius: 2rem;
+            margin-top: 1rem;
             position: relative;
         }
 
-        .testimonial-content::before {
-            content: '"';
-            font-size: 80px;
-            color: var(--primary-light);
-            opacity: 0.2;
+        .scroll-icon::before {
+            content: '';
             position: absolute;
-            top: 20px;
-            left: 30px;
+            top: 0.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0.5rem;
+            height: 0.5rem;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            animation: scroll 2s infinite;
         }
 
-        .testimonial-text {
-            font-size: 18px;
-            font-style: italic;
-            color: var(--text);
-            margin-bottom: 20px;
+        @keyframes scroll {
+            0% {
+                transform: translate(-50%, 0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, 1.5rem);
+                opacity: 0;
+            }
         }
 
-        .testimonial-author {
-            display: flex;
+        /* About Section */
+        .about-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+            gap: 5rem;
             align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            display: flex;
             justify-content: center;
         }
 
-        .author-image {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            overflow: hidden;
-            margin-right: 15px;
+        .image-wrapper {
+            position: relative;
+            width: 35rem;
+            height: 35rem;
         }
 
-        .author-image img {
+        .profile-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-        }
-
-        .author-info h4 {
-            font-size: 18px;
-            color: var(--dark);
-            margin-bottom: 5px;
-        }
-
-        .author-info p {
-            color: var(--text-light);
-            font-size: 14px;
-        }
-
-        .slider-controls {
-            display: flex;
-            justify-content: center;
-            margin-top: 20px;
-        }
-
-        .slider-dot {
-            width: 12px;
-            height: 12px;
-            background-color: #ccc;
-            border-radius: 50%;
-            margin: 0 5px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .slider-dot.active {
-            background-color: var(--primary);
-            transform: scale(1.2);
-        }
-
-        /* CTA Section */
-        .cta-section {
-            padding: 100px 0;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            text-align: center;
-        }
-
-        .cta-section h2 {
-            font-size: 36px;
-            margin-bottom: 20px;
-        }
-
-        .cta-section p {
-            font-size: 18px;
-            max-width: 700px;
-            margin: 0 auto 40px;
-            opacity: 0.9;
-        }
-
-        .cta-button.large {
-            padding: 15px 40px;
-            font-size: 18px;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--dark);
-            color: white;
-            padding: 70px 0 20px;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 40px;
-            margin-bottom: 50px;
-        }
-
-        .footer-column h3 {
-            font-size: 20px;
-            margin-bottom: 20px;
+            border-radius: 2rem;
             position: relative;
-            padding-bottom: 10px;
+            z-index: 1;
         }
 
-        .footer-column h3::after {
-            content: '';
+        .image-border {
             position: absolute;
-            width: 40px;
-            height: 2px;
-            background: var(--primary);
-            bottom: 0;
+            top: -2rem;
+            left: -2rem;
+            width: 100%;
+            height: 100%;
+            border: 0.5rem solid var(--primary-color);
+            border-radius: 2rem;
+            z-index: 0;
+            transition: var(--transition);
+        }
+
+        .about-image:hover .image-border {
+            top: 0;
             left: 0;
         }
 
-        .footer-links {
-            list-style: none;
+        .about-content h3 {
+            margin-bottom: 2rem;
         }
 
-        .footer-links li {
-            margin-bottom: 10px;
+        .about-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
         }
 
-        .footer-links a {
-            color: #b3b3b3;
-            text-decoration: none;
-            transition: color 0.3s ease;
+        .detail-item {
+            display: flex;
+            gap: 1rem;
         }
 
-        .footer-links a:hover {
-            color: white;
+        .detail-label {
+            font-weight: 600;
         }
 
         .social-links {
             display: flex;
-            gap: 15px;
-            margin-top: 20px;
+            gap: 2rem;
+            margin-top: 3rem;
         }
 
-        .social-links a {
+        .social-link {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 50%;
+            background-color: rgba(108, 99, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-0.5rem);
+        }
+
+        /* Work Section */
+        .work-filter {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .filter-btn {
+            padding: 1rem 2rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            background-color: transparent;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .filter-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0.2rem;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .filter-btn:hover::after, .filter-btn.active::after {
+            width: 100%;
+        }
+
+        .filter-btn.active {
+            color: var(--primary-color);
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(30rem, 1fr));
+            gap: 3rem;
+        }
+
+        .project-item {
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+            height: 25rem;
+            box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.1);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(108, 99, 255, 0.8), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-item:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-item:hover .project-img {
+            transform: scale(1.1);
+        }
+
+        .project-title {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            transform: translateY(2rem);
+            transition: transform 0.3s ease;
+        }
+
+        .project-category {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.4rem;
+            transform: translateY(2rem);
+            transition: transform 0.3s ease 0.1s;
+        }
+
+        .project-item:hover .project-title,
+        .project-item:hover .project-category {
+            transform: translateY(0);
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .skill-cube {
+            width: 20rem;
+            height: 20rem;
+            position: relative;
+            margin: 0 auto;
+            transform-style: preserve-3d;
+            animation: rotate 15s infinite linear;
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: 600;
+            color: white;
+            background-color: rgba(108, 99, 255, 0.8);
+            border: 0.1rem solid white;
+            opacity: 0.9;
+        }
+
+        .cube-front {
+            transform: translateZ(10rem);
+        }
+
+        .cube-back {
+            transform: rotateY(180deg) translateZ(10rem);
+        }
+
+        .cube-right {
+            transform: rotateY(90deg) translateZ(10rem);
+        }
+
+        .cube-left {
+            transform: rotateY(-90deg) translateZ(10rem);
+        }
+
+        .cube-top {
+            transform: rotateX(90deg) translateZ(10rem);
+        }
+
+        .cube-bottom {
+            transform: rotateX(-90deg) translateZ(10rem);
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotateX(0) rotateY(0) rotateZ(0);
+            }
+            to {
+                transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+            }
+        }
+
+        .skills-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-item {
             display: flex;
             align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background-color: rgba(255, 255, 255, 0.1);
+            gap: 1rem;
+        }
+
+        .skill-icon {
+            width: 4rem;
+            height: 4rem;
+            background-color: rgba(108, 99, 255, 0.1);
             border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .skill-name {
+            font-size: 1.6rem;
+            font-weight: 500;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+            gap: 5rem;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-item i {
+            width: 4rem;
+            height: 4rem;
+            background-color: rgba(108, 99, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1.5rem;
+            font-size: 1.6rem;
+            border: none;
+            border-bottom: 0.2rem solid #ddd;
+            background-color: transparent;
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-bottom-color: var(--primary-color);
+        }
+
+        .contact-form textarea {
+            min-height: 15rem;
+            resize: vertical;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--dark-color);
             color: white;
-            transition: all 0.3s ease;
-        }
-
-        .social-links a:hover {
-            background-color: var(--primary);
-            transform: translateY(-3px);
-        }
-
-        .footer-bottom {
+            padding: 5rem 0 2rem;
             text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: #b3b3b3;
-            font-size: 14px;
         }
 
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
         }
 
-        @keyframes fadeInRight {
-            from {
-                opacity: 0;
-                transform: translateX(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+        .footer-logo {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
         }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-links a {
+            font-size: 1.6rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-social a {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-0.5rem);
+        }
+
+        .footer-bottom p {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.7);
         }
 
         /* Responsive Styles */
         @media (max-width: 992px) {
-            .hero-content {
-                flex-direction: column;
-            }
-            
-            .hero-text {
-                padding-right: 0;
-                margin-bottom: 50px;
-                text-align: center;
-            }
-            
-            .hero-text p {
-                margin-left: auto;
-                margin-right: auto;
-            }
-            
-            .hero-buttons {
-                justify-content: center;
+            html {
+                font-size: 55%;
             }
         }
 
         @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
             .nav-links {
-                display: none;
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                height: 100vh;
+                background-color: var(--dark-color);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right 0.5s ease;
             }
-            
-            .mobile-menu {
-                display: block;
+
+            .nav-links.active {
+                right: 0;
             }
-            
-            .hero-text h1 {
-                font-size: 36px;
+
+            .nav-link {
+                margin: 2rem 0;
+                color: white;
             }
-            
-            .hero-text p {
-                font-size: 16px;
+
+            .hero-title {
+                font-size: 4.8rem;
             }
-            
-            .section-title h2 {
-                font-size: 30px;
+
+            .hero-buttons {
+                flex-direction: column;
             }
-            
-            .feature-card {
-                padding: 20px;
+
+            .about-container, .skills-container, .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                margin-bottom: 3rem;
             }
         }
 
         @media (max-width: 576px) {
-            .hero-buttons {
-                flex-direction: column;
-                gap: 10px;
+            html {
+                font-size: 50%;
             }
-            
-            .cta-button, .secondary-button {
-                width: 100%;
+
+            section {
+                padding: 8rem 5%;
             }
-            
-            .testimonial-content {
-                padding: 30px 20px;
+
+            .hero-title {
+                font-size: 4rem;
+            }
+
+            .work-filter {
+                flex-wrap: wrap;
+            }
+
+            .skills-list {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Header -->
-    <header id="header">
-        <div class="container">
-            <nav>
-                <a href="#" class="logo"><i class="fas fa-rocket"></i> Nexa</a>
-                <ul class="nav-links">
-                    <li><a href="#features">Features</a></li>
-                    <li><a href="#testimonials">Testimonials</a></li>
-                    <li><a href="#pricing">Pricing</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-                <button class="cta-button">Get Started</button>
-                <div class="mobile-menu">
-                    <i class="fas fa-bars"></i>
-                </div>
-            </nav>
-        </div>
-    </header>
+    <!-- Canvas for Three.js background -->
+    <canvas id="bg-canvas"></canvas>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="preloader-inner">
+            <div class="loading-text">0%</div>
+            <div class="loading-bar"></div>
+        </div>
+    </div>
+
+    <!-- Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="logo" data-text="AC">AC</a>
+            <div class="menu-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#work" class="nav-link">Work</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
             <div class="hero-content">
-                <div class="hero-text">
-                    <h1>Transform Your Digital Presence With Our Solutions</h1>
-                    <p>Nexa provides cutting-edge digital solutions to help businesses grow and thrive in the modern marketplace. Our platform is designed for performance and ease of use.</p>
-                    <div class="hero-buttons">
-                        <button class="cta-button">Start Free Trial</button>
-                        <button class="secondary-button">Learn More</button>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Dashboard Preview">
+                <h1 class="hero-title">
+                    <span class="title-line">Hello, I'm</span>
+                    <span class="title-line highlight">Aryan Jain</span>
+                    <span class="title-line">Creative Developer</span>
+                </h1>
+                <p class="hero-subtitle">I build immersive digital experiences with modern web technologies.</p>
+                <div class="hero-buttons">
+                    <a href="#work" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
                 </div>
             </div>
-        </div>
-    </section>
+            <div class="hero-scroll">
+                <span>Scroll Down</span>
+                <div class="scroll-icon"></div>
+            </div>
+        </section>
 
-    <!-- Features Section -->
-    <section class="features" id="features">
-        <div class="container">
-            <div class="section-title">
-                <h2>Powerful Features</h2>
-                <p>Discover how our platform can help you achieve your business goals with these amazing features</p>
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="section-header">
+                <h2 class="section-title">About Me</h2>
+                <div class="section-divider"></div>
             </div>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-chart-line"></i>
+            <div class="about-container">
+                <div class="about-image">
+                    <div class="image-wrapper">
+                        <img src="https://source.unsplash.com/random/600x600/?portrait" alt="Aryan Jain" class="profile-img">
+                        <div class="image-border"></div>
                     </div>
-                    <h3>Advanced Analytics</h3>
-                    <p>Get real-time insights and data visualization to make informed business decisions quickly and effectively.</p>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-cogs"></i>
-                    </div>
-                    <h3>Smart Automation</h3>
-                    <p>Automate repetitive tasks and workflows to save time and reduce errors in your daily operations.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <h3>Enterprise Security</h3>
-                    <p>Military-grade encryption and security protocols to keep your data safe from threats and breaches.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-mobile-alt"></i>
-                    </div>
-                    <h3>Mobile Ready</h3>
-                    <p>Fully responsive design that works perfectly on all devices from desktop to smartphone.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-cloud"></i>
-                    </div>
-                    <h3>Cloud Integration</h3>
-                    <p>Seamless integration with all major cloud platforms for easy access and collaboration.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-headset"></i>
-                    </div>
-                    <h3>24/7 Support</h3>
-                    <p>Our expert support team is available round the clock to assist you with any questions or issues.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section class="testimonials" id="testimonials">
-        <div class="container">
-            <div class="section-title">
-                <h2>What Our Clients Say</h2>
-                <p>Don't just take our word for it. Here's what our customers have to say about their experience.</p>
-            </div>
-            <div class="testimonial-slider">
-                <div class="testimonial-slide active">
-                    <div class="testimonial-content">
-                        <p class="testimonial-text">Nexa has completely transformed how we do business. Their platform is intuitive, powerful, and has helped us increase our productivity by over 40% in just three months.</p>
-                        <div class="testimonial-author">
-                            <div class="author-image">
-                                <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sarah Johnson">
-                            </div>
-                            <div class="author-info">
-                                <h4>Sarah Johnson</h4>
-                                <p>CEO, TechSolutions Inc.</p>
-                            </div>
+                <div class="about-content">
+                    <h3>Creative Problem Solver</h3>
+                    <p>I'm a passionate front-end developer with 5+ years of experience creating beautiful, functional websites and applications. My approach combines technical expertise with an eye for design to deliver exceptional user experiences.</p>
+                    <div class="about-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Name:</span>
+                            <span class="detail-value">Aryan Jain</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Email:</span>
+                            <span class="detail-value">aryanjain@gmail.com</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">From:</span>
+                            <span class="detail-value">Agra, UttarPradesh</span>
                         </div>
                     </div>
-                </div>
-                <div class="testimonial-slide">
-                    <div class="testimonial-content">
-                        <p class="testimonial-text">The customer support at Nexa is outstanding. They've gone above and beyond to help us implement their solution, and the results have exceeded our expectations.</p>
-                        <div class="testimonial-author">
-                            <div class="author-image">
-                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen">
-                            </div>
-                            <div class="author-info">
-                                <h4>Michael Chen</h4>
-                                <p>Director of Operations, Global Corp</p>
-                            </div>
-                        </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-dribbble"></i></a>
                     </div>
-                </div>
-                <div class="testimonial-slide">
-                    <div class="testimonial-content">
-                        <p class="testimonial-text">We evaluated many solutions before choosing Nexa, and it was clearly the best option. The feature set is comprehensive and the pricing is very competitive.</p>
-                        <div class="testimonial-author">
-                            <div class="author-image">
-                                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emily Rodriguez">
-                            </div>
-                            <div class="author-info">
-                                <h4>Emily Rodriguez</h4>
-                                <p>CTO, Innovate Labs</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="slider-controls">
-                    <div class="slider-dot active" data-slide="0"></div>
-                    <div class="slider-dot" data-slide="1"></div>
-                    <div class="slider-dot" data-slide="2"></div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- CTA Section -->
-    <section class="cta-section">
-        <div class="container">
-            <h2>Ready to Transform Your Business?</h2>
-            <p>Join thousands of satisfied customers who are already experiencing the Nexa difference. Start your free 14-day trial today.</p>
-            <button class="cta-button large">Get Started Now</button>
-        </div>
-    </section>
+        <!-- Work Section -->
+        <section id="work" class="work">
+            <div class="section-header">
+                <h2 class="section-title">My Work</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="work-filter">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="web">Web</button>
+                <button class="filter-btn" data-filter="app">App</button>
+                <button class="filter-btn" data-filter="design">Design</button>
+            </div>
+            <div class="work-grid">
+                <!-- Project items will be added dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="skills">
+            <div class="section-header">
+                <h2 class="section-title">My Skills</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="skills-container">
+                <div class="skills-content">
+                    <h3>Technologies I Work With</h3>
+                    <p>I continuously expand my skill set to stay at the forefront of web development. Here are the technologies I'm most proficient in:</p>
+                    <div class="skills-list">
+                        <!-- Skills will be added dynamically via JS -->
+                    </div>
+                </div>
+                <div class="skills-visual">
+                    <div class="skill-cube">
+                        <div class="cube-face cube-front">HTML</div>
+                        <div class="cube-face cube-back">CSS</div>
+                        <div class="cube-face cube-right">JS</div>
+                        <div class="cube-face cube-left">React</div>
+                        <div class="cube-face cube-top">GSAP</div>
+                        <div class="cube-face cube-bottom">Three.js</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="section-header">
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Let's Talk About Your Project</h3>
+                    <p>I'm currently available for freelance work and full-time positions. Feel free to reach out with any questions or opportunities.</p>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>aryanjain@gmail.com</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 9358295775</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Agra, UttarPradesh</span>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Subject">
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>Nexa</h3>
-                    <p>Empowering businesses with innovative digital solutions since 2015. Our mission is to help companies thrive in the digital age.</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                    </div>
-                </div>
-                <div class="footer-column">
-                    <h3>Product</h3>
-                    <ul class="footer-links">
-                        <li><a href="#">Features</a></li>
-                        <li><a href="#">Pricing</a></li>
-                        <li><a href="#">API</a></li>
-                        <li><a href="#">Integrations</a></li>
-                        <li><a href="#">Updates</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Company</h3>
-                    <ul class="footer-links">
-                        <li><a href="#">About Us</a></li>
-                        <li><a href="#">Careers</a></li>
-                        <li><a href="#">Blog</a></li>
-                        <li><a href="#">Press</a></li>
-                        <li><a href="#">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Support</h3>
-                    <ul class="footer-links">
-                        <li><a href="#">Help Center</a></li>
-                        <li><a href="#">Documentation</a></li>
-                        <li><a href="#">Community</a></li>
-                        <li><a href="#">Status</a></li>
-                        <li><a href="#">Feedback</a></li>
-                    </ul>
-                </div>
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">AC</div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#work">Work</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2023 Nexa. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-dribbble"></i></a>
             </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Alex Carter. All rights reserved.</p>
         </div>
     </footer>
 
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
-        // Header scroll effect
-        window.addEventListener('scroll', function() {
-            const header = document.getElementById('header');
-            if (window.scrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
+        document.addEventListener('DOMContentLoaded', () => {
+            // Preloader Animation
+            const preloader = document.querySelector('.preloader');
+            const loadingText = document.querySelector('.loading-text');
+            const loadingBar = document.querySelector('.loading-bar');
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 1;
+                loadingText.textContent = `${progress}%`;
+                loadingBar.style.width = `${progress}%`;
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    gsap.to(preloader, {
+                        opacity: 0,
+                        duration: 0.5,
+                        onComplete: () => {
+                            preloader.style.display = 'none';
+                            initAnimations();
+                        }
+                    });
+                }
+            }, 30);
+
+            // Custom Cursor
+            const cursor = document.querySelector('.cursor');
+            const cursorFollower = document.querySelector('.cursor-follower');
+            
+            document.addEventListener('mousemove', (e) => {
+                gsap.to(cursor, {
+                    x: e.clientX,
+                    y: e.clientY,
+                    duration: 0.1
+                });
+                
+                gsap.to(cursorFollower, {
+                    x: e.clientX,
+                    y: e.clientY,
+                    duration: 0.3
+                });
+            });
+            
+            document.querySelectorAll('a, button, .project-item').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    gsap.to(cursor, { scale: 0.5, duration: 0.3 });
+                    gsap.to(cursorFollower, { scale: 1.5, duration: 0.3 });
+                });
+                
+                el.addEventListener('mouseleave', () => {
+                    gsap.to(cursor, { scale: 1, duration: 0.3 });
+                    gsap.to(cursorFollower, { scale: 1, duration: 0.3 });
+                });
+            });
+
+            // Mobile Menu Toggle
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            
+            menuToggle.addEventListener('click', () => {
+                menuToggle.classList.toggle('active');
+                navLinks.classList.toggle('active');
+                
+                // Animate hamburger icon
+                gsap.to(menuToggle.querySelectorAll('.bar'), {
+                    backgroundColor: navLinks.classList.contains('active') ? 'white' : 'var(--primary-color)',
+                    duration: 0.3
+                });
+            });
+
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navLinks.classList.contains('active')) {
+                        menuToggle.classList.remove('active');
+                        navLinks.classList.remove('active');
+                        gsap.to(menuToggle.querySelectorAll('.bar'), {
+                            backgroundColor: 'var(--primary-color)',
+                            duration: 0.3
+                        });
+                    }
+                });
+            });
+
+            // Three.js Background
+            const canvas = document.getElementById('bg-canvas');
+            if (canvas) {
+                initThreeJS();
+            }
+
+            // Work Filter
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const workGrid = document.querySelector('.work-grid');
+            
+            // Sample projects data
+            const projects = [
+                { id: 1, title: 'E-commerce Website', category: 'web', image: 'https://source.unsplash.com/random/600x400/?ecommerce' },
+                { id: 2, title: 'Mobile App UI', category: 'app', image: 'https://source.unsplash.com/random/600x400/?app' },
+                { id: 3, title: 'Brand Identity', category: 'design', image: 'https://source.unsplash.com/random/600x400/?brand' },
+                { id: 4, title: 'Portfolio Website', category: 'web', image: 'https://source.unsplash.com/random/600x400/?portfolio' },
+                { id: 5, title: 'Dashboard Design', category: 'design', image: 'https://source.unsplash.com/random/600x400/?dashboard' },
+                { id: 6, title: 'Fitness App', category: 'app', image: 'https://source.unsplash.com/random/600x400/?fitness' }
+            ];
+            
+            // Render projects
+            renderProjects('all');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderProjects(btn.dataset.filter);
+                });
+            });
+            
+            function renderProjects(filter) {
+                workGrid.innerHTML = '';
+                const filteredProjects = filter === 'all' 
+                    ? projects 
+                    : projects.filter(project => project.category === filter);
+                
+                filteredProjects.forEach(project => {
+                    const projectItem = document.createElement('div');
+                    projectItem.className = 'project-item';
+                    projectItem.dataset.category = project.category;
+                    projectItem.innerHTML = `
+                        <img src="${project.image}" alt="${project.title}" class="project-img">
+                        <div class="project-overlay">
+                            <h3 class="project-title">${project.title}</h3>
+                            <span class="project-category">${project.category}</span>
+                        </div>
+                    `;
+                    workGrid.appendChild(projectItem);
+                });
+            }
+
+            // Skills List
+            const skillsList = document.querySelector('.skills-list');
+            const skills = [
+                { name: 'HTML5', icon: 'fab fa-html5' },
+                { name: 'CSS3', icon: 'fab fa-css3-alt' },
+                { name: 'JavaScript', icon: 'fab fa-js' },
+                { name: 'React', icon: 'fab fa-react' },
+                { name: 'Node.js', icon: 'fab fa-node-js' },
+                { name: 'Sass', icon: 'fab fa-sass' },
+                { name: 'Git', icon: 'fab fa-git-alt' },
+                { name: 'Three.js', icon: 'fas fa-cube' },
+                { name: 'GSAP', icon: 'fas fa-bolt' },
+                { name: 'Figma', icon: 'fab fa-figma' }
+            ];
+            
+            skills.forEach(skill => {
+                const skillItem = document.createElement('div');
+                skillItem.className = 'skill-item';
+                skillItem.innerHTML = `
+                    <div class="skill-icon">
+                        <i class="${skill.icon}"></i>
+                    </div>
+                    <span class="skill-name">${skill.name}</span>
+                `;
+                skillsList.appendChild(skillItem);
+            });
+
+            // Form Submission
+            const contactForm = document.querySelector('.contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    // Here you would typically send the form data to a server
+                    alert('Thank you for your message! I will get back to you soon.');
+                    contactForm.reset();
+                });
             }
         });
 
-        // Mobile menu toggle
-        const mobileMenu = document.querySelector('.mobile-menu');
-        const navLinks = document.querySelector('.nav-links');
-        
-        mobileMenu.addEventListener('click', function() {
-            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
-        });
-
-        // Feature card animation on scroll
-        const featureCards = document.querySelectorAll('.feature-card');
-        
-        function checkCards() {
-            featureCards.forEach(card => {
-                const cardTop = card.getBoundingClientRect().top;
-                const windowHeight = window.innerHeight;
-                
-                if (cardTop < windowHeight - 100) {
-                    card.classList.add('visible');
-                }
-            });
-        }
-        
-        window.addEventListener('scroll', checkCards);
-        window.addEventListener('load', checkCards);
-
-        // Testimonial slider
-        const testimonialSlides = document.querySelectorAll('.testimonial-slide');
-        const sliderDots = document.querySelectorAll('.slider-dot');
-        let currentSlide = 0;
-        
-        function showSlide(index) {
-            testimonialSlides.forEach(slide => slide.classList.remove('active'));
-            sliderDots.forEach(dot => dot.classList.remove('active'));
+        function initAnimations() {
+            // GSAP Animations
+            gsap.registerPlugin(ScrollTrigger);
             
-            testimonialSlides[index].classList.add('active');
-            sliderDots[index].classList.add('active');
-            currentSlide = index;
-        }
-        
-        sliderDots.forEach(dot => {
-            dot.addEventListener('click', function() {
-                const slideIndex = parseInt(this.getAttribute('data-slide'));
-                showSlide(slideIndex);
-            });
-        });
-        
-        // Auto slide change
-        setInterval(() => {
-            currentSlide = (currentSlide + 1) % testimonialSlides.length;
-            showSlide(currentSlide);
-        }, 5000);
-
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                    
-                    // Close mobile menu if open
-                    if (navLinks.style.display === 'flex') {
-                        navLinks.style.display = 'none';
+            // Navbar animation on scroll
+            const navbar = document.querySelector('.navbar');
+            ScrollTrigger.create({
+                start: 'top -50',
+                end: 99999,
+                onUpdate: (self) => {
+                    if (self.direction === -1) {
+                        navbar.style.backgroundColor = 'rgba(26, 26, 46, 0.9)';
+                        navbar.style.padding = '1.5rem 5%';
+                        navbar.style.boxShadow = '0 1rem 3rem rgba(0, 0, 0, 0.1)';
+                    } else {
+                        navbar.style.backgroundColor = 'transparent';
+                        navbar.style.padding = '2rem 5%';
+                        navbar.style.boxShadow = 'none';
                     }
                 }
             });
-        });
-
-        // Conversion optimization - CTA button tracking
-        const ctaButtons = document.querySelectorAll('.cta-button');
-        
-        ctaButtons.forEach(button => {
-            button.addEventListener('click', function() {
-                // In a real scenario, you would send this data to your analytics platform
-                console.log('CTA button clicked:', this.textContent.trim());
-                
-                // Example: Redirect to signup page
-                window.location.href = '#';
+            
+            // Hero section animations
+            gsap.from('.title-line', {
+                y: 100,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.2,
+                ease: 'power3.out'
             });
-        });
+            
+            gsap.from('.hero-subtitle', {
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                delay: 0.8,
+                ease: 'power3.out'
+            });
+            
+            gsap.from('.hero-buttons', {
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                delay: 1,
+                ease: 'power3.out'
+            });
+            
+            gsap.from('.hero-scroll', {
+                y: 20,
+                opacity: 0,
+                duration: 1,
+                delay: 1.5,
+                ease: 'power3.out'
+            });
+            
+            // About section animations
+            gsap.from('.about-image', {
+                scrollTrigger: {
+                    trigger: '.about',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                },
+                x: -100,
+                opacity: 0,
+                duration: 1,
+                ease: 'power3.out'
+            });
+            
+            gsap.from('.about-content', {
+                scrollTrigger: {
+                    trigger: '.about',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                },
+                x: 100,
+                opacity: 0,
+                duration: 1,
+                ease: 'power3.out'
+            });
+            
+            // Work section animations
+            gsap.from('.work-filter', {
+                scrollTrigger: {
+                    trigger: '.work',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                },
+                y: 50,
+                opacity: 0,
+                duration: 0.8,
+                ease: 'power3.out'
+            });
+            
+            gsap.from('.project-item', {
+                scrollTrigger: {
+                    trigger: '.work',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                },
+                y: 100,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.1,
+                ease: 'power3.out'
+            });
+            
+            // Skills section animations
+            gsap.from('.skills-content', {
+                scrollTrigger: {
+                    trigger: '.skills',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                },
+                x: -100,
+                opacity: 0,
+                duration: 1,
+                ease: 'power3.out'
+            });
+            
+            gsap.from('.skills-visual', {
+                scrollTrigger: {
+                    trigger: '.skills',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                },
+                x: 100,
+                opacity: 0,
+                duration: 1,
+                ease: 'power3.out'
+            });
+            
+            // Contact section animations
+            gsap.from('.contact-info', {
+                scrollTrigger: {
+                    trigger: '.contact',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                },
+                y: 100,
+                opacity: 0,
+                duration: 1,
+                ease: 'power3.out'
+            });
+            
+            gsap.from('.contact-form', {
+                scrollTrigger: {
+                    trigger: '.contact',
+                    start: 'top 80%',
+                    toggleActions: 'play none none none'
+                },
+                y: 100,
+                opacity: 0,
+                duration: 1,
+                delay: 0.3,
+                ease: 'power3.out'
+            });
+        }
+
+        function initThreeJS() {
+            const canvas = document.getElementById('bg-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({
+                canvas,
+                alpha: true,
+                antialias: true
+            });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            
+            // Particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particleCount = 1000;
+            
+            const posArray = new Float32Array(particleCount * 3);
+            
+            for (let i = 0; i < particleCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 10;
+            }
+            
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.02,
+                color: 0x6c63ff,
+                transparent: true,
+                opacity: 0.8,
+                blending: THREE.AdditiveBlending
+            });
+            
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+            
+            camera.position.z = 3;
+            
+            // Animation
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                particlesMesh.rotation.x += 0.0005;
+                particlesMesh.rotation.y += 0.0005;
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // Resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
     </script>
 </body>
 </html>
